@@ -1,0 +1,21 @@
+name: exp1_resnet_noaug
+seed: 42
+data:
+  val_size: 0.2
+  img_size: 64
+  augment: false
+model:
+  widths: [32, 64, 128, 256]
+  head_dropout: 0.3
+train:
+  epochs: 20
+  batch_size: 128
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.0005
+  scheduler: none
+  label_smoothing: 0.0
+output:
+  weights: models/exp1_resnet_noaug.pt
+  history: reports/history_exp1_resnet_noaug.json
+  curves: reports/figures/curves_exp1_resnet_noaug.png
